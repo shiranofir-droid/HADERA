@@ -47,26 +47,41 @@ function filming(c){
  const mode=state().videoMode;
  const chooser=stageTitle(5,'איך תיצרו את הסרטון?','בחרו דרך אחת. אפשר להחליף מסלול בלי לאבד את התסריט.')+`<div class="card" style="display:grid;gap:12px">
  <button class="btn ${mode==='camera'?'':'secondary'}" aria-pressed="${mode==='camera'}" onclick="chooseVideo('camera')">🎥 נצלם בעצמנו ונערוך ב־CapCut</button>
- <button class="btn ${mode==='ai'?'':'secondary'}" aria-pressed="${mode==='ai'}" onclick="chooseVideo('ai')">🎙️ ניצור קריינות או דמות עם AI</button></div>`;
+ <button class="btn ${mode==='ai'?'':'secondary'}" aria-pressed="${mode==='ai'}" onclick="chooseVideo('ai')">🎙️ ניצור סרטון עם קריינות או AI</button></div>`;
  if(mode==='camera')return chooser+cameraGuide(c);
  if(mode!=='ai')return chooser+`<button class="btn secondary small" onclick="go(4)">חזרה לתסריט</button>`;
  return chooser+`<section class="card"><h3>התסריט שאושר</h3>
  <textarea class="scriptbox" id="approvedText" aria-label="התסריט שאושר" readonly>${esc(state().script)}</textarea>
  <button class="btn small" onclick="copyApproved()">העתקת התסריט</button>
- <p class="note">הדביקו רק את המילים שתרצו שישמעו, בלי הוראות בימוי או פרטים אישיים. אל תעלו תמונות, הקלטות או סרטונים של תלמידות. השתמשו רק בכלי שאושר בכיתה וללא תשלום.</p>
- <h3>קריינות בעברית · Clipchamp</h3>
- <p>במחשב עם חשבון בית ספרי מתאים, פתחו פרויקט חדש. בחרו <b dir="ltr">Record &amp; Create → Text to Speech</b>, עברית וקול נשי. הדביקו את הטקסט, האזינו ב־Preview ובדקו את ההגייה של המונחים המדעיים. לחצו Save והוסיפו כותרת ואיור שמסביר מה קרה במוח.</p>
- <a class="btn secondary" target="_blank" rel="noopener noreferrer" href="https://app.clipchamp.com/">פתיחת Clipchamp ↗</a>
- <h3>דמות מדברת · HeyGen</h3><p><b>מגיל 18 בלבד. בכיתה המורה מפיקה את הקטע.</b> בחרו קטע קצר של עד דקה, למשל ההסבר המדעי, והעבירו למורה. המורה תבחר דמות מוכנה וקול נשי בעברית, תדביק את הטקסט ותבדוק את ההגייה לפני ההפקה. מספר הסרטונים בחינם מוגבל.</p>
- <a class="btn secondary" target="_blank" rel="noopener noreferrer" href="https://www.heygen.com/text-to-speech/hebrew">למורה · פתיחת HeyGen ↗</a>
- <p class="note">אין גישה או שההפקה מתעכבת? בחרו למעלה בצילום עצמי. אפשר לצלם רק ידיים וחפצים ולהקליט הסבר בקולכן.</p>
- <h3>לפני העריכה</h3>${checklist('aiShoot',['הכנו פתיחה וסיפור קצר.','יש לנו תיעוד של האתגר או איור של התוצאות.','הקשבנו להסבר ובדקנו את הדיוק המדעי וההגייה.','הכנו חידה עם שלוש תשובות.'])}
- ${actions('לעריכה ולבדיקה','advance(5)',!checked('aiShoot',4))}</section>`
+ <h3>מה כבר יש לכן?</h3>
+ <p>יש לכן תסריט בלבד? התחילו ב־Speechma והמשיכו ל־Photo2Reel. כבר יש לכן הקלטה? דלגו ישר ל־Photo2Reel.</p>
+ <p class="note">השתמשו רק בכלים שאושרו בכיתה. הסירו מהתסריט שמות של תלמידות, פרטים אישיים והוראות בימוי. אל תעלו לרשת צילומים או הקלטות של תלמידות.</p>
+ <details class="reveal" open>
+ <summary>🎙️ Speechma · מתסריט לקריינות בעברית</summary>
+ <p><b>ללא הרשמה · מגיל 13</b><br>מתחת לגיל 18 נדרשים אישור ומעורבות של הורה. אין אישור? הקליטו את התסריט בטלפון והמשיכו ל־Photo2Reel.</p>
+ ${numbered(['העתיקו את התסריט למעלה והדביקו באתר רק את הטקסט להקראה. אפשר להמיר עד 2,000 תווים בכל פעם.','בחרו בקול <b>Moran</b>, הקלידו את הקוד שמופיע באתר ולחצו <b>Generate</b>.','האזינו ובדקו את ההגייה של המונחים המדעיים. הורידו את קובץ ה־<b>MP3</b> והמשיכו לכלי הבא.'])}
+ <a class="btn secondary" target="_blank" rel="noopener noreferrer" href="https://speechma.com/hebrew-text-to-speech">פתיחת Speechma ↗</a>
+ </details>
+ <details class="reveal">
+ <summary>🎞️ Photo2Reel · מהקלטה ותמונות לסרטון</summary>
+ <p><b>ללא הרשמה · הקבצים נשארים במכשיר</b></p>
+ ${numbered(['הכינו תמונות לפי סדר התסריט. למשל, תמונת פתיחה, המחשה של המקרה, תוצאות האתגר, איור של המוח וחידה עם שלוש תשובות.','בחרו את התמונות לפי הסדר. תחת <b>Soundtrack</b> בחרו קובץ שמע מהמכשיר והוסיפו את הקריינות שלכן.','קבעו כמה שניות תוצג כל תמונה. ודאו שסך הזמנים מתאים לאורך ההקלטה.','לחצו <b>Create video</b>, המתינו לסיום ואז לחצו <b>Download video</b> לשמירת קובץ MP4.'])}
+ <a class="btn secondary" target="_blank" rel="noopener noreferrer" href="https://photo2reel.com/slideshow/">פתיחת Photo2Reel ↗</a>
+ </details>
+ <details class="reveal">
+ <summary>🧠 NotebookLM · סרטון הסבר אוטומטי</summary>
+ <p><b>נדרש חשבון Google עם גישה לכלי.</b> המסלול הזה מחליף את שני הכלים הקודמים. ההפקה עלולה להימשך יותר מחצי שעה.</p>
+ ${numbered(['פתחו מחברת חדשה. לחצו על הוספת מקור, בחרו בהדבקת טקסט והדביקו את התסריט המאושר.','בחלונית <b>Studio</b> בחרו <b>Video Overview</b> (סקירת וידאו). בהגדרות בחרו עברית וסרטון קצר, והתחילו ביצירה.','צפו בסרטון והשוו לתסריט. הכלי עשוי לשנות את הניסוח או להשמיט את האתגר והחידה. אם חסר חלק, השלימו אותו בעורך שבמכשיר.','בחרו <b>Download</b> כדי לשמור את הסרטון. אין גישה או שהזמן קצר? עברו ל־Photo2Reel עם הקלטה משלכן.'])}
+ <a class="btn secondary" target="_blank" rel="noopener noreferrer" href="https://notebooklm.google.com/">פתיחת NotebookLM ↗</a>
+ </details>
+ <h3>לפני הבדיקה הסופית</h3>${checklist('aiShoot',['הכנו פתיחה וסיפור קצר.','יש לנו תיעוד של האתגר או איור של התוצאות.','הקשבנו להסבר ובדקנו את הדיוק המדעי וההגייה.','הכנו חידה עם שלוש תשובות.'])}
+ ${actions('לבדיקת הסרטון','advance(5)',!checked('aiShoot',4))}</section>`
 }
 function editing(){
  if(state().videoMode!=='ai')return capcutGuide();
- return stageTitle(6,'מחברות את הסרטון','אורך הסרטון המלא 1–3 דקות.')+`<section class="card">
- ${numbered(['ב־Clipchamp סדרו את האיורים והקריינות על ציר הזמן. אם קיבלתן קטע מהמורה, שלבו אותו בעורך המקומי בטלפון.','פתחו בסיפור, הציגו את האתגר והתוצאות והסבירו את הקשר למוח. סיימו בחידה. הוסיפו כותרת וציינו שהשתמשתן ב־AI.','בחרו Export ושמרו קובץ וידאו במכשיר. פתחו אותו ובדקו שהתמונה מתאימה לקריינות. אין לפרסם ברשת.'])}
+ return stageTitle(6,'בודקות את הסרטון','אורך הסרטון המלא 1–3 דקות.')+`<section class="card">
+ ${numbered(['פתחו את הסרטון ששמרתן וצפו בו עד הסוף. ודאו שהתמונות מתאימות לקריינות וששומעים גם את המשפט האחרון.','השוו את ההסבר המדעי לכרטיס המקרה. בדקו שרואים את תוצאות האתגר ושהחידה כוללת שלוש תשובות.','אם צריך לתקן, חזרו לכלי שבו יצרתן את הסרטון או לעורך שבמכשיר. הוסיפו כותרת וציינו אם נעזרתן ב־AI. שמרו את הגרסה הסופית במכשיר בלי לפרסם ברשת.'])}
+ <details class="reveal"><summary>קישורים לתיקונים</summary><p><a href="https://speechma.com/hebrew-text-to-speech" target="_blank" rel="noopener noreferrer">Speechma ↗</a> · <a href="https://photo2reel.com/slideshow/" target="_blank" rel="noopener noreferrer">Photo2Reel ↗</a> · <a href="https://notebooklm.google.com/" target="_blank" rel="noopener noreferrer">NotebookLM ↗</a></p></details>
  <h3>בדיקה אחרונה</h3>${checklist('aiEdit',[...editChecks.slice(0,3),'שמרנו את הסרטון ופתחנו אותו במכשיר.'])}
  ${actions('להערכת שיתוף הפעולה','advance(6)',!checked('aiEdit',4))}</section>`
 }
